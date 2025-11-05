@@ -1,0 +1,65 @@
+===========================================
+EXEMPLOS DE USO - RUNGE-KUTTA 2ª ORDEM
+===========================================
+
+ARQUIVO: exemplo1.txt
+Conteúdo: 0.0 1.0 1.0 0.1
+Descrição:
+  - Condição inicial: y(0) = 1
+  - Intervalo: [0, 1]
+  - Passo h = 0.1
+  - 10 iterações
+
+Uso:
+  ./rk2
+  Escolher opção 2 (arquivo)
+  Digitar: exemplo1.txt
+
+-------------------------------------------
+
+ARQUIVO: exemplo2.txt
+Conteúdo: 0.0 2.0 1.0 0.05
+Descrição:
+  - Condição inicial: y(0) = 2
+  - Intervalo: [0, 1]
+  - Passo h = 0.05
+  - 20 iterações (mais preciso)
+
+Uso:
+  ./rk2
+  Escolher opção 2 (arquivo)
+  Digitar: exemplo2.txt
+
+-------------------------------------------
+
+ENTRADA MANUAL EXEMPLO:
+
+  ./rk2
+  Opção: 1
+  x₀ = 0
+  y(x₀) = 1
+  x_final = 2
+  Método: 2 (número de passos)
+  Número de passos: 20
+
+-------------------------------------------
+
+MODIFICAR A FUNÇÃO f(x,y):
+
+Edite o arquivo RungeKutta2Ordem.c
+Linha ~26, função:
+
+double f(double x, double y) {
+    return (y * x * x - 1.1 * y);  // ← MODIFICAR AQUI
+}
+
+Exemplos:
+  - dy/dx = y          → return y;
+  - dy/dx = x + y      → return x + y;
+  - dy/dx = -2*x*y     → return -2 * x * y;
+  - dy/dx = sin(x)*y   → return sin(x) * y;
+
+Recompilar após modificar:
+  gcc -Wall RungeKutta2Ordem.c -o rk2 -lm
+
+===========================================

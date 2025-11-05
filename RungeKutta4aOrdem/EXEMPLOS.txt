@@ -1,0 +1,98 @@
+===========================================
+EXEMPLOS DE USO - RUNGE-KUTTA 4ª ORDEM
+===========================================
+
+ARQUIVO: exemplo1.txt
+Conteúdo: 0.0 1.0 1.0 0.1
+Descrição:
+  - Condição inicial: y(0) = 1
+  - Intervalo: [0, 1]
+  - Passo h = 0.1
+  - 10 iterações
+
+Uso:
+  ./rk4
+  Escolher opção 2 (arquivo)
+  Digitar: exemplo1.txt
+
+-------------------------------------------
+
+ARQUIVO: exemplo2.txt
+Conteúdo: 0.0 2.0 1.0 0.05
+Descrição:
+  - Condição inicial: y(0) = 2
+  - Intervalo: [0, 1]
+  - Passo h = 0.05
+  - 20 iterações (mais preciso)
+
+Uso:
+  ./rk4
+  Escolher opção 2 (arquivo)
+  Digitar: exemplo2.txt
+
+-------------------------------------------
+
+ENTRADA MANUAL EXEMPLO:
+
+  ./rk4
+  Opção: 1
+  x₀ = 0
+  y(x₀) = 1
+  x_final = 2
+  Método: 2 (número de passos)
+  Número de passos: 20
+
+-------------------------------------------
+
+COMPARAÇÃO COM OUTROS MÉTODOS:
+
+O programa oferece opção de comparar RK4 
+com Euler e RK2 no primeiro passo!
+
+Escolha "1 - Sim" quando perguntado.
+
+-------------------------------------------
+
+MODIFICAR A FUNÇÃO f(x,y):
+
+Edite o arquivo RungeKutta4Ordem.c
+Linha ~33, função:
+
+double f(double x, double y) {
+    return (y * x * x - 1.1 * y);  // ← MODIFICAR AQUI
+}
+
+Exemplos prontos (comentados no código):
+  - dy/dx = y          → return y;
+  - dy/dx = x + y      → return x + y;
+  - dy/dx = -2*x*y     → return -2 * x * y;
+  - dy/dx = x² + y²    → return x*x + y*y;
+
+Recompilar após modificar:
+  gcc -Wall RungeKutta4Ordem.c -o rk4 -lm
+
+-------------------------------------------
+
+SOLUÇÃO ANALÍTICA:
+
+Para habilitar comparação com solução exata:
+
+1. Implemente a função solucao_analitica()
+2. Mude tem_solucao_analitica() para return 1;
+
+Exemplo (dy/dx = y):
+  double solucao_analitica(double x, double y0, double x0) {
+      return y0 * exp(x - x0);
+  }
+
+===========================================
+
+VANTAGENS DO RK4:
+
+✓ Erro O(h⁵) - Muito preciso!
+✓ 4 avaliações por passo (ótimo custo-benefício)
+✓ Padrão ouro para EDOs
+✓ Usado em aplicações críticas
+✓ Permite passos maiores que RK2
+
+===========================================
