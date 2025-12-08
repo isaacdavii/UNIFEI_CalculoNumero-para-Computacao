@@ -19,12 +19,14 @@ Para compilar e rodar o programa (LINUX):
 #include <stdlib.h>
 #include <math.h>
 
-double funcao(double x){ // Modificar essa parte para alterar a função
-    return pow(2,x) - 2*x*x + 1;
+// Modificar essa parte para alterar a função
+double funcao(double x) {
+    return pow(2, x) - 2 * x * x + 1;
 }
 
-double derivada(double x){ // Modificar essa parte para alterar a derivada da função
-    return pow(2,x)*log(2) - 4*x;
+// Modificar essa parte para alterar a derivada da função
+double derivada(double x) {
+    return pow(2, x) * log(2) - 4 * x;
 }
 
 int main() {
@@ -41,13 +43,18 @@ int main() {
     printf("Digite a quantidade de iteracoes: ");
     scanf("%d", &iteracoes);
     printf("\n\n");
-
-    while(c < iteracoes){ // Critério de parada com número máximo de iterações
-        x1 = x - (funcao(x) / derivada(x)); // Fórmula do Método de Newton-Raphson
-
-        if(fabs(x1 - x) < precisao2 || fabs(funcao(x)) < precisao1 || fabs(funcao(x1)) < precisao1) {
-            break;
+    
+    // Critério de parada com número máximo de iterações
+    while (c < iteracoes) {
+        double d = derivada(x);
+        if (fabs(d) < 1e-9) { // Verifica se a derivada é próxima de zero
+            printf("ERRO: Derivada proxima de zero em x = %lf. O metodo de Newton-Raphson falhou.\n", x);
+            return 1; // Encerra o programa com um código de erro
         }
+        x1 = x - (funcao(x) / d); // Fórmula do Método de Newton-Raphson
+
+        if (fabs(x1 - x) < precisao2 || fabs(funcao(x)) < precisao1 || fabs(funcao(x1)) < precisao1)
+            break;
 
         x = x1;
 
