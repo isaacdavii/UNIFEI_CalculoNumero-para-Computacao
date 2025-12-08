@@ -16,7 +16,7 @@ Recursos principais:
 Compilação e execução (Linux):
     gcc -std=c99 -O2 -Wall -Wextra Secante.c -lm -o secante
     ./secante
-    
+
 */
 
 #include <stdio.h>
@@ -160,8 +160,9 @@ static ResultadoSecante secante(int fId, double x0, double x1, double tol, int m
     }
 
     for (int k = 2; k <= maxIter; k++) {
+        double denominador = fx1 - fx0;
         // Verifica denominador
-        if (fabs(fx1 - fx0) < EPSILON) {
+        if (fabs(denominador) < EPSILON) {
             if (verbose)
                 printf("╚═══════════════════════════════════════════════════════════════════╝\n");
             printf("\n[Aviso] Denominador muito pequeno (f(x1) ≈ f(x0)). Metodo pode nao convergir.\n");
@@ -171,15 +172,14 @@ static ResultadoSecante secante(int fId, double x0, double x1, double tol, int m
         }
 
         // Fórmula da secante: x_novo = x1 - f(x1) * (x1 - x0) / (f(x1) - f(x0))
-        double x_novo = x1 - fx1 * (x1 - x0) / (fx1 - fx0);
+        double x_novo = x1 - fx1 * (x1 - x0) / denominador;
         double fx_novo = f_exemplo(fId, x_novo);
 
         double erro_abs = fabs(x_novo - x1);
         double erro_rel = (fabs(x_novo) > EPSILON) ? erro_abs / fabs(x_novo) : erro_abs;
 
-        if (verbose) {
+        if (verbose)
             printf("║  %3d   │ %14.10f │ %14.6e │ %14.6e    ║\n", k, x_novo, fx_novo, erro_abs);
-        }
 
         // Critérios de parada
         bool criterio1 = fabs(fx_novo) < tol; // |f(x)| < tol
@@ -436,17 +436,15 @@ static void menu_comparar_metodos(void) {
            res_nr.raiz, res_nr.erro_final, res_nr.iteracoes, res_nr.convergiu ? "Sim" : "Não");
 
     if (tem_bisseccao)
-    {
         printf("║ Bisseccao       ║ %17.12f ║ %.3e ║     %3d     ║     %s     ║\n",
                res_bis.raiz, res_bis.erro_final, res_bis.iteracoes, res_bis.convergiu ? "Sim" : "Não");
-    }
 
     printf("╚═════════════════╩═══════════════════╩═══════════╩═════════════╩════════════╝\n");
 
     // Análise
     printf("\n=== Análise ===\n");
     if (res_sec.convergiu && res_nr.convergiu) {
-        if (res_nr.iteracoes < res_sec.iteracoes){
+        if (res_nr.iteracoes < res_sec.iteracoes) {
             printf("• Newton-Raphson foi mais rapido (%d vs %d iteracoes)\n",
                    res_nr.iteracoes, res_sec.iteracoes);
             printf("  Razao: Convergencia quadratica vs. superlinear (~1.618)\n");
