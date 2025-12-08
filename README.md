@@ -602,17 +602,29 @@ gcc -Wall RungeKutta4Ordem.c -o rk4 -lm
    - Referência principal para teoria e algoritmos
 
 2. **Ruggiero, M. A. G., & Lopes, V. L. R.** - *Cálculo Numérico: Aspectos Teóricos e Computacionais*
-   - Livro nacional, excelente para alunos brasileiros
+   - Editoria Makron Books, 2a edição (1996)
 
 3. **Chapra, S. C., & Canale, R. P.** - *Métodos Numéricos para Engenharia*
    - Foco em aplicações práticas
 
+4. **Franco, N. M. B.** - *Cálculo Numérico*
+    - Editora Pearson (2006)
+
+5. **Burian, R., Lima, A. C. e Hetem Jr.** - *Fundamentos de Informática*
+    - Editora LTC (2013)
+
+6. **Sauer, T.** - *Numerical Analysis*
+   - Abordagem moderna e abrangente
+
+7. **DAREZZO, Artur; ARENALES, Selma Helena de Vasconcelos.** - *Cálculo numérico: aprendizagem com apoio de software*
+    - Editora Cengage (2008)
+
 ### Livros Complementares
 
-4. **Press, W. H., et al.** - *Numerical Recipes*
+8. **Press, W. H., et al.** - *Numerical Recipes*
    - Implementações práticas e otimizadas
 
-5. **Conte, S. D., & de Boor, C.** - *Elementary Numerical Analysis*
+9. **Conte, S. D., & de Boor, C.** - *Elementary Numerical Analysis*
    - Abordagem didática e rigorosa
 
 ### Referências Online
