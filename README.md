@@ -925,7 +925,7 @@ Agradecimentos especiais:
 
 ---
 
-**Última atualização:** Novembro 2025
+**Última atualização:** Dezembro 2025
 
 **Status do Projeto:** ✅ Completo e funcional
 
